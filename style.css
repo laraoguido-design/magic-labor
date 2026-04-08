@@ -1,0 +1,301 @@
+:root {
+    --primaria: #00d4ff;    /* Azul Gelo Místico (Substituiu o verde) */
+    --secundaria: #FFCC33;  /* Âmbar / Ouro Alquímico */
+    --dark-bg: rgba(0, 0, 0, 0.85); 
+}
+
+/* 1. RESET E FULLSCREEN */
+body, html {
+    margin: 0; padding: 0;
+    width: 100vw; height: 100vh;
+    font-family: 'Press Start 2P', cursive;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 2. CENÁRIO NO INDEX E INTRO */
+body.page-menu, body.page-intro { 
+    background-image: url('../img/cenario_principal.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 3. POSICIONAMENTO DA FRIDA NO CANTO INFERIOR */
+.frida-canto {
+    position: absolute;
+    bottom: 0;
+    right: 2%; /* Encostada no canto inferior direito */
+    width: 380px; 
+    height: 420px;
+    background-image: url('../img/frida_personagem.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    z-index: 5;
+    /* Filtro para integrar a personagem ao brilho azul */
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+}
+
+/* 4. OVERLAY */
+.overlay {
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.35); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* 5. BALÃO DE FALA (INTRO) */
+.bubble {
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid var(--primaria);
+    padding: 25px;
+    border-radius: 10px;
+    width: 65%;
+    max-width: 750px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--primaria);
+    z-index: 10;
+    margin-top: auto; /* Empurra para baixo */
+    margin-bottom: 50px;
+}
+
+/* 6. ESTILO DOS TEXTOS E BOTÕES (INDEX) */
+.neon-title {
+    font-size: 45px;
+    color: white;
+    text-shadow: 0 0 10px var(--primaria), 0 0 25px var(--primaria);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: var(--secundaria);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.btn-pixel {
+    background: rgba(10, 10, 20, 0.9);
+    border: 3px solid var(--secundaria);
+    color: var(--secundaria);
+    padding: 18px 35px;
+    font-family: 'Press Start 2P', cursive;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255, 204, 51, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-pixel:hover {
+    background: var(--secundaria);
+    color: #000;
+    box-shadow: 0 0 25px var(--secundaria);
+    transform: scale(1.05);
+}
+
+/* Ícone da setinha no botão */
+.btn-pixel::before {
+    content: '➢';
+    color: var(--primaria);
+}
+
+
+
+/* setor 1 */
+/* --- ESTILOS ESPECÍFICOS DO SETOR 1 --- */
+
+/* Fundo do Setor 1 usando o cenário da fábrica */
+body.scenery-gate {
+    background-image: url('../img/setor1.png');
+    background-size: cover;
+    background-position: center;
+    flex-direction: column; /* Organiza HUD no topo e Footer embaixo */
+    justify-content:-between;
+    
+}
+
+/* Barra Superior (HUD) */
+.hud {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 3px solid var(--primaria);
+    color: var(--primaria);
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 20;
+}
+
+/* Área de Alerta no Meio da Tela */
+.game-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hazard-mana {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px dashed #ff4444; /* Vermelho para perigo */
+    color: #ff4444;
+    padding: 20px;
+    font-size: 20px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.5; }
+}
+
+/* Interface Inferior (Pergunta e Botões) */
+.footer-ui {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 3px solid var(--primaria);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 20;
+}
+
+.footer-ui p {
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: white;
+    text-align: center;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+/* A Frida-Mini que você tinha, agora usando a imagem oficial */
+.frida-mini {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 400px;
+    height: 400px;
+    background-image: url('../img/frida_personagem.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    z-index: 15;
+}
+
+
+/* --- ESTILOS DO SETOR 2 --- */
+
+/* Fundo do Armazém (Use uma imagem de estoque/caixas) */
+body.scenery-warehouse {
+    background-image: url('../img/setor2.png'); /* Certifique-se de ter esta imagem */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+   
+}
+
+/* Representação visual do problema de ergonomia */
+
+
+/* Ajuste na Barra de Fadiga (Mecânica mencionada) */
+.fatigue-bar {
+    width: 200px;
+    height: 20px;
+    background: #333;
+    border: 2px solid var(--primaria);
+    position: absolute;
+    top: 80px;
+    right: 20px;
+}
+
+.fatigue-fill {
+    width: 70%; /* Representa o cansaço do Grog */
+    height: 100%;
+    background: var(--secundaria);
+}/* --- ESTILOS DO SETOR 3 --- */
+
+/* Fundo da Forja (Ambiente avermelhado/alaranjado) */
+body.scenery-forge {
+    background-image: url('../img/forja_bg.png'); /* Imagem de caldeiras e lava */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Efeito de calor pulsante no HUD para este setor */
+body.scenery-forge .hud {
+    background: rgba(139, 0, 0, 0.9); /* Vermelho escuro térmico */
+    border-bottom: 3px solid #ffaa00; /* Borda de fogo */
+    color: #ffaa00;
+    text-shadow: 0 0 10px #ff4444;
+}
+
+/* O "Escudo de Calor" ou feedback visual do plasma */
+.game-area::after {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(255,165,0,0.2) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse-heat 2s infinite;
+}
+
+@keyframes pulse-heat {
+    0% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+    100% { opacity: 0.3; }
+}
+        /* Cenário do Setor 3 - Laboratório */
+body.scenery-lab {
+    background-image: url('../img/laboratorio_bg.png'); /* Sua imagem de laboratório/tubos */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Efeito de gás no ar (opcional) */
+body.scenery-lab .game-area::after {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(0, 255, 0, 0.05));
+    pointer-events: none;
+}
+/* Cenário do Setor 4 - Altura */
+body.scenery-height {
+    background-image: url('../img/altura_bg.png'); /* Imagem de torres, vigas ou céu */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Efeito visual de profundidade (opcional) */
+body.scenery-height .game-area {
+    background: rgba(0, 0, 0, 0.2); /* Escurece um pouco o fundo para destacar o alerta */
+}
